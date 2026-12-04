@@ -19,7 +19,9 @@
 // Crie 2 variáveis com números e mostre no console
 // o resultado da soma, subtração, multiplicação e divisão.
 // ------------------------------------------------------------
-
+ let umm = (5);
+ let doiss = (5);
+ console.log(umm+doiss)
 
 
 
@@ -28,7 +30,11 @@
 // Converta para Fahrenheit e mostre no console.
 // Fórmula: F = C * 9/5 + 32
 // ------------------------------------------------------------
+let celsius = 30; 
 
+let fahrenheit = (celsius * 9 / 5) + 32;
+
+console.log(celsius + "°C equivale a " + fahrenheit + "°F.");
 
 
 
@@ -38,7 +44,15 @@
 // Dica: use o operador % (resto da divisão)
 // Se numero % 2 === 0, é par.
 // ------------------------------------------------------------
+ let numero = 3;
 
+if (numero %2 === 0){
+    console.log(numero + "é par");
+ }
+
+else {
+    console.log("é ímpar");
+ }
 
 
 
@@ -48,7 +62,17 @@
 // Se a média for >= 7, mostre "Aprovado".
 // Se não, mostre "Reprovado".
 // ------------------------------------------------------------
+let um = [10+7+10];
+let resu = (um) /3;
+console.log("média final: " + resu);
 
+if (resu >= 7){
+    console.log("aprovado");
+}
+
+else{
+    console.log("reprovado");
+}
 
 
 
@@ -62,7 +86,13 @@
 // Se for >= 18, mostre "Maior de idade".
 // Se não, mostre "Menor de idade".
 // ------------------------------------------------------------
+let idade = 18;
 
+if (idade >= 18){
+    console.log("maior de idade: "+ idade);
+}else{
+    console.log("é de menor");
+}
 
 
 
@@ -75,10 +105,24 @@
 //   25 até 29.9    = "Sobrepeso"
 //   30 ou mais     = "Obesidade"
 // ------------------------------------------------------------
+let peso = 70;
+let altura = 1.75;
+let imc = peso / (altura*altura);
+console.log("seu imc é: " + imc.toFixed(2));
 
-
-
-
+if (imc < 18.5){
+    console.log("baixo do peso");
+}
+else if (imc <= 24.9){
+    console.log("peso normal");
+}
+else if (imc <= 25){
+    console.log("sobrepeso");
+}
+else if (imc <= 30){
+    console.log("obsidade");
+}
+    
 // EXERCÍCIO 7 - Pedra, papel e tesoura
 // Crie uma variável com sua jogada ("pedra", "papel" ou "tesoura").
 // Faça o computador escolher aleatoriamente uma jogada.
@@ -87,6 +131,30 @@
 //   let computador = opcoes[Math.floor(Math.random() * 3)]
 // Compare as jogadas e mostre quem ganhou.
 // ------------------------------------------------------------
+// 1. Crie uma variável com sua jogada
+let minhaJogada = "pedra"; // Você pode alterar para "papel" ou "tesoura"
+
+// 2. Faça o computador escolher aleatoriamente (usando a dica da imagem)
+let opcoes = ['pedra', 'papel', 'tesoura'];
+let jogadaComputador = opcoes[Math.floor(Math.random() * 3)];
+
+// Mostra as jogadas no console para sabermos o que aconteceu
+console.log(`Você: ${minhaJogada}`);
+console.log(`computador: ${jogadaComputador}`);
+console.log("-------------------------");
+
+// 3. Compare as jogadas e mostre quem ganhou
+if (minhaJogada === jogadaComputador) {
+    console.log("Resultado: Deu Empate!");
+} else if (
+    (minhaJogada === "pedra" && jogadaComputador === "tesoura") ||
+    (minhaJogada === "papel" && jogadaComputador === "pedra") ||
+    (minhaJogada === "tesoura" && jogadaComputador === "papel")
+) {
+    console.log("Resultado: Você ganhou! 🎉😎");
+} else {
+    console.log("Resultado: O computador ganhou! 😒");
+}
 
 
 
@@ -101,9 +169,28 @@
 //   2, 1, 0  = "F"
 // ------------------------------------------------------------
 
+let notaAluno = 8
+let nota = ["a", "b", "c", "d", "f"]
 
+if (notaAluno >= 9){
+    console.log(nota[0])
+} 
 
+else if (notaAluno >=7){
+    console.log(nota[1])
+}
 
+else if (notaAluno >=5){
+    console.log(nota[2])
+}
+
+else if (notaAluno>=3){
+    console.log(nota[3])
+}
+
+else{
+    console.log(nota[4])
+}
 // ============================================================
 //  BLOCO 3 - LOOPS (for, while)
 // ============================================================
@@ -118,6 +205,12 @@
 //   ... até "5 x 10 = 50"
 // ------------------------------------------------------------
 
+let nume = 5
+let contador = 1;
+while (contador <= 10){
+    console.log(`${nume} x ${contador} =${nume * contador}`);
+    contador++;
+}
 
 
 
