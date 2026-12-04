@@ -19,9 +19,13 @@
 // Crie 2 variáveis com números e mostre no console
 // o resultado da soma, subtração, multiplicação e divisão.
 // ------------------------------------------------------------
+let numero1 = 6
+let numero2 = 7
 
-
-
+console.log("soma: " + numero1 + numero2)
+console.log("soma: " + (numero1 - numero2))
+console.log("soma: " + numero1 * numero2)
+console.log("soma: " + numero1 / numero2)
 
 // EXERCÍCIO 2 - Conversor de temperatura
 // Crie uma variável com um valor em Celsius.
@@ -29,8 +33,8 @@
 // Fórmula: F = C * 9/5 + 32
 // ------------------------------------------------------------
 
-
-
+let C = 23
+console.log ("F = C: "+ (C * 9/5 + 32))
 
 // EXERCÍCIO 3 - Par ou ímpar
 // Crie uma variável com um número.
@@ -39,7 +43,11 @@
 // Se numero % 2 === 0, é par.
 // ------------------------------------------------------------
 
+let numero3 = 15;
 
+if (numero3 % 2 === 0) 
+{console.log(numero3 + " é par");}
+else {console.log(numero3 + " é impar");}
 
 
 // EXERCÍCIO 4 - Média de notas
@@ -49,8 +57,15 @@
 // Se não, mostre "Reprovado".
 // ------------------------------------------------------------
 
+let nota1 = 8;
+let nota2 = 6.7;
+let nota3 = 7.5;
 
+let media = (nota1 + nota2 + nota3) / 3;
 
+if (media >= 7) 
+{console.log("Aprovado");} 
+else {console.log("Reprovado");}
 
 // ============================================================
 //  BLOCO 2 - CONDICIONAIS (if/else, switch)
@@ -63,8 +78,11 @@
 // Se não, mostre "Menor de idade".
 // ------------------------------------------------------------
 
+let idade = 22;
 
-
+if (idade >= 18) 
+{console.log("Maior de idade");} 
+else {console.log("Menor de idade");}
 
 // EXERCÍCIO 6 - Calculadora de IMC
 // Crie variáveis para peso (em kg) e altura (em metros).
@@ -76,8 +94,14 @@
 //   30 ou mais     = "Obesidade"
 // ------------------------------------------------------------
 
+let peso = 75;
+let altura = 1.70;
+let imc = peso / (altura * altura);
 
-
+if (imc < 18.5) {console.log("Abaixo do peso");} 
+else if (imc <= 24.9) {console.log("Peso normal");} 
+else if (imc <= 29.9) {console.log("Sobrepeso");} 
+else {console.log("Obesidade");}
 
 // EXERCÍCIO 7 - Pedra, papel e tesoura
 // Crie uma variável com sua jogada ("pedra", "papel" ou "tesoura").
@@ -88,8 +112,25 @@
 // Compare as jogadas e mostre quem ganhou.
 // ------------------------------------------------------------
 
+let minhaJogada = "pedra";
 
+let opcoes = ['pedra', 'papel', 'tesoura'];
+let computador = opcoes[Math.floor(Math.random() * 3)];
 
+console.log("Sua jogada: " + minhaJogada);
+console.log("Jogada do computador: " + computador);
+
+if (minhaJogada === computador) {
+    console.log("Empate!");
+} else if (
+    (minhaJogada === "pedra" && computador === "tesoura") ||
+    (minhaJogada === "papel" && computador === "pedra") ||
+    (minhaJogada === "tesoura" && computador === "papel")
+) {
+    console.log("Você ganhou!");
+} else {
+    console.log("Computador ganhou!");
+}
 
 // EXERCÍCIO 8 - Sistema de notas
 // Crie uma variável com uma nota de 0 a 10.
@@ -101,12 +142,24 @@
 //   2, 1, 0  = "F"
 // ------------------------------------------------------------
 
+let nota = 8.5;
 
-
+if (nota >= 9) {
+    console.log("nota: A");
+} else if (nota >= 7) {
+    console.log("nota: B");
+} else if (nota >= 5) {
+    console.log("nota: C");
+} else if (nota >= 3) {
+    console.log("nota: D");
+} else {
+    console.log("nota: F");
+}
 
 // ============================================================
 //  BLOCO 3 - LOOPS (for, while)
 // ============================================================
+
 
 
 // EXERCÍCIO 9 - Tabuada
@@ -118,8 +171,11 @@
 //   ... até "5 x 10 = 50"
 // ------------------------------------------------------------
 
+let numero = 5;
 
-
+for (let i = 1; i <= 10; i++) {
+    console.log(numero + " x " + i + " = " + (numero * i));
+}
 
 // EXERCÍCIO 10 - Contagem regressiva
 // Use um for para contar de 10 até 0.
@@ -127,8 +183,11 @@
 // No final, mostre "Feliz Ano Novo!" (ou qualquer mensagem).
 // ------------------------------------------------------------
 
+for (let i = 10; i >= 0; i--) {
+    console.log(i);
+}
 
-
+console.log("Feliz Ano Novo!");
 
 // EXERCÍCIO 11 - Somar números
 // Crie uma variável N com um número qualquer.
@@ -137,8 +196,14 @@
 // Exemplo: se N = 5, resultado = 1+2+3+4+5 = 15
 // ------------------------------------------------------------
 
+let N = 5;
+let soma = 0;
 
+for (let i = 1; i <= N; i++) {
+    soma += i; 
+}
 
+console.log("A soma de 1 até " + N + " é: " + soma);
 
 // EXERCÍCIO 12 - Adivinhe o número
 // O computador escolhe um número aleatório de 1 a 10:
@@ -149,8 +214,21 @@
 // Dica: use prompt() para pedir o palpite do usuário.
 // ------------------------------------------------------------
 
+let secreto = Math.floor(Math.random() * 10) + 1;
 
+let palpite = 0;
 
+while (palpite !== secreto) {
+    palpite = Number(prompt("Adivinhe o número de 1 a 10:"));
+
+    if (palpite < secreto) {
+        alert("O número secreto é MAIOR!");
+    } else if (palpite > secreto) {
+        alert("O número secreto é MENOR!");
+    } else {
+        alert("Parabéns! Acertou!");
+    }
+}
 
 // ============================================================
 //  BLOCO 4 - FUNÇÕES
@@ -164,8 +242,14 @@
 // Exemplo: saudacao("Maria") retorna "Olá, Maria!"
 // ------------------------------------------------------------
 
+function saudacao(nome) {
+    return "Olá, " + nome + "!";
+}
 
+let mensagem = saudacao("Maria");
+console.log(mensagem);
 
+console.log(saudacao("João"));
 
 // EXERCÍCIO 14 - Número primo
 // Crie uma função chamada "ehPrimo" que recebe um número
@@ -175,8 +259,25 @@
 // algum divide o número sem resto (numero % i === 0).
 // ------------------------------------------------------------
 
+function ehPrimo(numero) {
+    
+    if (numero <= 1) {
+        return false;
+    }
 
+    for (let i = 2; i < numero; i++) {
+        if (numero % i === 0) {
+            return false; 
+        }
+    }
 
+    return true;
+}
+
+console.log(ehPrimo(7));  
+console.log(ehPrimo(10)); 
+console.log(ehPrimo(13)); 
+console.log(ehPrimo(1));  
 
 // EXERCÍCIO 15 - Inverter string
 // Crie uma função chamada "inverter" que recebe uma string
@@ -186,8 +287,13 @@
 // inverter, e join('') para voltar a ser string.
 // ------------------------------------------------------------
 
+function inverter(texto) {
+    return texto.split('').reverse().join('');
+}
 
-
+console.log(inverter("javascript"));
+console.log(inverter("desenvolvimento"));
+console.log(inverter("12345"));
 
 // EXERCÍCIO 16 - Contar vogais
 // Crie uma função chamada "contarVogais" que recebe uma
@@ -197,8 +303,26 @@
 // e verifique cada letra com um for.
 // ------------------------------------------------------------
 
+// EXERCÍCIO 16 - Contar vogais
+// Crie uma função chamada "contarVogais" que recebe uma
+// palavra e retorna quantas vogais ela tem.
+// ------------------------------------------------------------
 
+function contarVogais(palavra) {
+    let contador = 0;
+    let palavraMinuscula = palavra.toLowerCase();
+    let vogais = "aeiouáéíóúãõâêô";
 
+    for (let i = 0; i < palavraMinuscula.length; i++) {
+        if (vogais.includes(palavraMinuscula[i])) {
+            contador++;
+        }
+    }
+
+    return contador;
+}
+
+console.log(contarVogais("javascript"));
 
 // ============================================================
 //  BLOCO 5 - ARRAYS
@@ -212,8 +336,19 @@
 // Remova o último item com pop() e mostre a lista novamente.
 // ------------------------------------------------------------
 
+let listaCompras = [];
 
+listaCompras.push("Arroz");
+listaCompras.push("Feijão");
+listaCompras.push("Leite");
+listaCompras.push("Ovos");
+listaCompras.push("Café");
 
+console.log("Lista completa:", listaCompras);
+
+listaCompras.pop();
+
+console.log("Lista após remover o último item:", listaCompras);
 
 // EXERCÍCIO 18 - Maior e menor
 // Crie um array com 8 números diferentes.
@@ -223,8 +358,14 @@
 // Ou tente fazer com um for (mais desafiador!).
 // ------------------------------------------------------------
 
+let numeros = [15, 42, 8, 23, 99, 4, 16, 42];
 
+let maior = Math.max(...numeros);
+let menor = Math.min(...numeros);
 
+console.log("Array de números:", numeros);
+console.log("Maior número:", maior);
+console.log("Menor número:", menor);
 
 // EXERCÍCIO 19 - Ordenar nomes
 // Crie um array com 6 nomes de pessoas.
@@ -232,9 +373,16 @@
 // Depois ordene ao contrário (Z até A) e mostre também.
 // Dica: use .sort() e .reverse()
 // ------------------------------------------------------------
+// EXERCÍCIO 19 - Ordenar nomes
+// ------------------------------------------------------------
 
+let nomes = ["Carlos", "Ana", "Beatriz", "Eduardo", "Daniela", "Felipe"];
 
+nomes.sort();
+console.log("Ordem alfabética (A-Z):", nomes);
 
+nomes.reverse();
+console.log("Ordem inversa (Z-A):", nomes);
 
 // EXERCÍCIO 20 - Filtrar pares
 // Crie um array com os números de 1 a 20.
@@ -243,8 +391,11 @@
 // Dica: use .filter(function(numero) { return numero % 2 === 0 })
 // ------------------------------------------------------------
 
+let numerose = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
 
+let pares = numerose.filter(numero => numero % 2 === 0);
 
+console.log("Números pares:", pares);
 
 // ============================================================
 //  BLOCO 6 - DOM (Manipulação da página)
@@ -261,8 +412,21 @@
 // Dica: document.body.style.backgroundColor = 'red'
 // ------------------------------------------------------------
 
+const btnVermelho = document.getElementById("btn-vermelho");
+const btnAzul = document.getElementById("btn-azul");
+const btnVerde = document.getElementById("btn-verde");
 
+btnVermelho.addEventListener("click", function() {
+    document.body.style.backgroundColor = "red";
+});
 
+btnAzul.addEventListener("click", function() {
+    document.body.style.backgroundColor = "blue";
+});
+
+btnVerde.addEventListener("click", function() {
+    document.body.style.backgroundColor = "green";
+});
 
 // EXERCÍCIO 22 - Contador
 // Crie no HTML: um <h1> com o número 0, e dois botões (+ e -).
@@ -272,8 +436,21 @@
 // e atualize o textContent do <h1> a cada clique.
 // ------------------------------------------------------------
 
+let contador = 0;
 
+const elementoValor = document.getElementById("valor");
+const btnMais = document.getElementById("btn-mais");
+const btnMenos = document.getElementById("btn-menos");
 
+btnMais.addEventListener("click", function() {
+    contador++;
+    elementoValor.textContent = contador;
+});
+
+btnMenos.addEventListener("click", function() {
+    contador--;
+    elementoValor.textContent = contador;
+});
 
 // EXERCÍCIO 23 - Mostrar e esconder
 // Crie no HTML: um botão "Mostrar/Esconder" e um <div> com
@@ -283,13 +460,18 @@
 // display: none
 // ------------------------------------------------------------
 
+const btnToggle = document.getElementById("btn-toggle");
+const caixaTexto = document.getElementById("caixa-texto");
 
-
+btnToggle.addEventListener("click", function() {
+    caixaTexto.classList.toggle("escondido");
+});
 
 // EXERCÍCIO 24 - Lista de tarefas
 // Esse exercício é a atividade principal!
 // Abra o arquivo script.js da atividade e complete os níveis.
 // ------------------------------------------------------------
+
 
 
 // ============================================================
@@ -306,7 +488,6 @@
 
 
 
-
 // EXERCÍCIO 26 - Quiz de perguntas
 // Crie um quiz com 5 perguntas de múltipla escolha.
 // Mostre uma pergunta por vez na página.
@@ -314,7 +495,6 @@
 // Dica: guarde as perguntas num array de objetos:
 //   { pergunta: "...", opcoes: ["a", "b", "c"], correta: 1 }
 // ------------------------------------------------------------
-
 
 
 
@@ -326,7 +506,6 @@
 // Dica: crie uma string com os caracteres possíveis e use
 // Math.random() para escolher caracteres aleatórios.
 // ------------------------------------------------------------
-
 
 
 
